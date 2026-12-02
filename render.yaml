@@ -12,9 +12,9 @@ services:
       - key: PORT
         value: 10000
       - key: MONGODB_URI
-        # Set manually — do not bind to a fromDatabase in this repo. Replace with
-        # your production MongoDB connection string (no real credentials below).
-        value: mongodb://127.0.0.1:27017/cyethack_hr
+        # Set this manually in the Render dashboard as an environment variable.
+        # Must be a MongoDB Atlas connection string (mongodb+srv://) or valid
+        # mongodb:// URI. Do not use localhost (127.0.0.1:27017).
       - key: JWT_SECRET
         generateValue: true
         sync: false
