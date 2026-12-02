@@ -5,7 +5,9 @@ const cfg = require("./env");
 mongoose.set("strictQuery", true);
 
 async function connectDB(uri = cfg.MONGODB_URI) {
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+  await mongoose.connect(uri, {
+    serverSelectionTimeoutMS: 10000,
+  });
   if (cfg.isProd && mongoose.connection.name === "test") {
     // Never log the URI; only warn about the selected database name.
     // eslint-disable-next-line no-console
@@ -16,7 +18,7 @@ async function connectDB(uri = cfg.MONGODB_URI) {
   // eslint-disable-next-line no-console
   console.log(
     "MongoDB connected:",
-    mongoose.connection.host + "/" + mongoose.connection.name,
+    cfg.MONGODB_URI_SAFE || mongoose.connection.host + "/" + mongoose.connection.name,
   );
   return mongoose.connection;
 }

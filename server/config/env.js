@@ -8,7 +8,7 @@ const cfg = {
   NODE_ENV,
   isProd: NODE_ENV === 'production',
   PORT: parseInt(process.env.PORT || '5000', 10),
-  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/cyethack_hr',
+  MONGODB_URI: process.env.MONGODB_URI,
 
   JWT_SECRET: process.env.JWT_SECRET || 'dev-access-secret-change-me',
   JWT_REFRESH_SECRET: process.env.JWT_REFRESH_SECRET || 'dev-refresh-secret-change-me',
@@ -95,6 +95,23 @@ const cfg = {
   DAILY_REPORT_ESCALATE_TO_MANAGER: process.env.DAILY_REPORT_ESCALATE_TO_MANAGER !== 'false', // true by default
   DAILY_REPORT_ESCALATE_TO_HR: process.env.DAILY_REPORT_ESCALATE_TO_HR === 'true', // false by default
 };
+
+// Validate MongoDB URI format
+if (!cfg.MONGODB_URI) {
+  console.error('FATAL: MONGODB_URI environment variable is not set.');
+  process.exit(1);
+}
+
+const parsedUri = new (require('url').URL)(cfg.MONGODB_URI);
+if (!['mongodb:', 'mongodb-srv:'].includes(parsedUri.protocol)) {
+  console.error(
+    'FATAL: Invalid MONGODB_URI protocol. Must use mongodb:// or mongodb+srv://',
+  );
+  process.exit(1);
+}
+
+// Hide credentials from logs: only show host and database name
+cfg.MONGODB_URI_SAFE = parsedUri.host + '/' + parsedUri.pathname.split('/')[1];
 
 // Refuse to start in production with default secrets.
 if (cfg.isProd && (cfg.JWT_SECRET.includes('change-me') || cfg.JWT_REFRESH_SECRET.includes('change-me'))) {

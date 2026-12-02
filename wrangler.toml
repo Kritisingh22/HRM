@@ -1,0 +1,12 @@
+name = "cyethack-hrm-api"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compatibility"]
+
+main = "server/worker.js"
+
+[[mongo]]
+class = "MongoDBDurableObject"
+
+[alias]
+path = "nodejs_compat_path"
+dotenv = "nodejs_compat_dotenv"

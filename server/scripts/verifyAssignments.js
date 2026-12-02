@@ -2,7 +2,14 @@ const mongoose = require('mongoose');
 const Employee = require('../models/Employee');
 
 async function verifyAssignments() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/cyethack_hr');
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) {
+    console.error('MONGODB_URI environment variable is not set');
+    process.exit(1);
+  }
+  await mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 10000,
+  });
   
   const teamA = await Employee.find({ manager: 'DEMO-MGR-001', status: 'Active' });
   const teamB = await Employee.find({ manager: 'DEMO-MGR-002', status: 'Active' });
